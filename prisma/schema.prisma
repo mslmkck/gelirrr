@@ -1,0 +1,77 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+model Income {
+  id                  String    @id @default(uuid())
+  amount              Decimal
+  category            String
+  source              String
+  date                DateTime
+  isRecurring         Boolean   @default(false)
+  recurringFrequency  String?
+  notes               String?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+}
+
+model Expense {
+  id                  String    @id @default(uuid())
+  amount              Decimal
+  category            String
+  subcategory         String?
+  paymentMethod       String
+  date                DateTime
+  isRecurring         Boolean   @default(false)
+  recurringFrequency  String?
+  notes               String?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+}
+
+model Invoice {
+  id          String   @id @default(uuid())
+  type        String
+  amount      Decimal
+  dueDate     DateTime
+  status      String
+  period      String
+  provider    String
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Credit {
+  id               String    @id @default(uuid())
+  type             String
+  principal        Decimal
+  interestRate     Decimal
+  monthlyPayment   Decimal
+  remainingBalance Decimal
+  startDate        DateTime
+  endDate          DateTime
+  lender           String
+  notes            String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+}
+
+model Payment {
+  id          String   @id @default(uuid())
+  relatedType String
+  relatedId   String
+  amount      Decimal
+  dueDate     DateTime
+  paidDate    DateTime?
+  status      String
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
